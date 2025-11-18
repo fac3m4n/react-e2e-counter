@@ -128,13 +128,13 @@ sui client publish --gas-budget 100000000
 
 ## 📦 Deployment Information
 
-**Package ID**: `[TO BE FILLED AFTER DEPLOYMENT]`
+**Package ID**: `0xa347679f7b7be206e8a1be74abd3d40391b9008f9e378f94894db25e0faaa399`
 
-**Transaction Hash**: `[TO BE FILLED AFTER DEPLOYMENT]`
+**Transaction Hash**: `HxWtuFArpAb1EBqKyoxaECido2JJ2x3TdJp99jH5UF94`
 
 **Network**: Sui Testnet
 
-**Explorer Link**: `https://suiscan.xyz/testnet/object/[PACKAGE_ID]`
+**Explorer Link**: `https://suiscan.xyz/testnet/object/0xa347679f7b7be206e8a1be74abd3d40391b9008f9e378f94894db25e0faaa399`
 
 ## 💻 Usage Examples
 
@@ -144,7 +144,7 @@ sui client publish --gas-budget 100000000
 
 ```bash
 sui client call \
-  --package [PACKAGE_ID] \
+  --package 0xa347679f7b7be206e8a1be74abd3d40391b9008f9e378f94894db25e0faaa399 \
   --module counter \
   --function create_counter \
   --gas-budget 10000000
@@ -154,48 +154,12 @@ sui client call \
 
 ```bash
 sui client call \
-  --package [PACKAGE_ID] \
+  --package 0xa347679f7b7be206e8a1be74abd3d40391b9008f9e378f94894db25e0faaa399 \
   --module counter \
   --function increment \
   --args [COUNTER_OBJECT_ID] \
   --gas-budget 10000000
 ```
-
-### Using TypeScript SDK
-
-```typescript
-import { TransactionBlock } from "@mysten/sui.js/transactions";
-import { SuiClient } from "@mysten/sui.js/client";
-
-const client = new SuiClient({ url: "https://fullnode.testnet.sui.io:443" });
-
-// Create a counter
-const tx = new TransactionBlock();
-tx.moveCall({
-  target: `${PACKAGE_ID}::counter::create_counter`,
-});
-
-// Increment a counter
-const txIncrement = new TransactionBlock();
-txIncrement.moveCall({
-  target: `${PACKAGE_ID}::counter::increment`,
-  arguments: [txIncrement.object(COUNTER_OBJECT_ID)],
-});
-```
-
-## 🔍 Verification
-
-After deployment, you can verify your contract on:
-
-- **Sui Explorer**: https://suiscan.xyz/testnet/home
-- Search for your Package ID or Transaction Hash
-
-## 📚 Resources
-
-- [Sui Move Documentation](https://docs.sui.io/concepts/sui-move-concepts)
-- [Sui Explorer (Testnet)](https://suiscan.xyz/testnet/home)
-- [Sui Move by Example](https://examples.sui.io/)
-- [Sui TypeScript SDK](https://sdk.mystenlabs.com/typescript)
 
 ## 🏛️ Architecture Notes
 
@@ -218,15 +182,3 @@ Run tests with:
 ```bash
 sui move test
 ```
-
-## 📄 License
-
-Apache-2.0
-
-## 🤝 Contributing
-
-This is a learning project. Feel free to fork and experiment!
-
----
-
-**Note**: Remember to replace `[PACKAGE_ID]`, `[COUNTER_OBJECT_ID]`, and deployment information after publishing to testnet.
